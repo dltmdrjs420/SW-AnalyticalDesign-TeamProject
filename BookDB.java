@@ -15,11 +15,28 @@ public class BookDB
      */
     public Book search(String bookID)
     {
-        for(Book b : book){
-            if(b.bookID.equals(bookID)){
-                return b;
-            }
-        }
-        return null;
+        
+    }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public boolean containsBook(String bookID)
+    {
+
+    }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public void save(Book book)
+    {
+        
     }
 }

@@ -3,7 +3,7 @@
  * NewLibMS : 도서관 대출 시스템을 제어하는 클래스
  *
  * @author (2022320001 이승건)
- * @version (2026.11.02.)
+ * @version (2026.11.22.)
  */
 public class NewLibMS
 {
@@ -26,13 +26,38 @@ public class NewLibMS
     }
 
     /**
-     * 요청을 처리할 수 없을 때 도서관 직원에게 오류 메시지를 출력하는 메소드.
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
      *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
      */
-    public void printErrorMessage()
+    public void regiserNewBorrower(String userID, String name)
     {
-        System.out.println("오류가 발생하였습니다. 처리할 수 없습니다.");
+
     }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public void regiserNewBook(String bookID, String title, String author)
+    {
+
+    }
+
+    /**
+     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     *
+     * @param  y  메소드의 샘플 파라미터
+     * @return    x 와 y의 합
+     */
+    public void returnBook(String bookID)
+    {
+        
+    }
+
 
     /**
      * 오류가 발생할 시 시스템을 종료하는 메소드.
