@@ -1,32 +1,45 @@
 import java.util.*;
+
 /**
  * Loan : 한 이용자가 한 권의 책을 빌린 대출 기록을 나타내는 클래스
  *
  * @author (2022320001 이승건)
- * @version (2026.11.02.)
+ * @version (2026.11.23.)
  */
 public class Loan
 {
     private Date loanDate;
     private Date dueDate;
+    private User borrower;
+    private Book borrowedBook;
 
     /**
      * Loan 클래스의 객체 생성자
+     * 
+     * @param  user  대출하는 이용자
+     * @param  book  대출할 책
      */
     public Loan(User user, Book book)
     {
+        this.borrower = user;
+        this.borrowedBook = book;
+        this.loanDate = new Date();
+        this.dueDate = new Date(loanDate.getTime() + 14);
         
+        user.linkLoan(this);
+        book.linkLoan(this);
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 대출 정보(대출일, 반납 예정일)와 책, 이용자 정보를 화면에 표시하는 메소드.
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
      */
     public void display()
     {
-
+        System.out.println("대출일 : " + loanDate + ", 반납 예정일 : " + dueDate);
+        
+        borrowedBook.display();
+        borrower.display();
     }
 
     /**

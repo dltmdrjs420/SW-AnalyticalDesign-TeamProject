@@ -1,53 +1,56 @@
+import java.util.*;
 
 /**
  * User : 도서관 이용자의 정보를 나타내는 클래스
  *
  * @author (2022320001 이승건)
- * @version (2026.11.02.)
+ * @version (2026.11.23.)
  */
 public class User
 {
     private String name;
     private String userID;
+    private ArrayList<Loan> loanData;
 
     /**
      * User 클래스의 객체 생성자
+     * 
+     * @param  userID  이용자의 학번
+     * @param  name  이용자의 이름
      */
     public User(String userID, String name)
     {
         this.userID = userID;
         this.name = name;
+        this.loanData = new ArrayList<>();
     }
 
     /**
-     * 이용자의 정보(학번, 이름)을 출력하는 메소드.
+     * 이용자의 정보(학번, 이름, 현재 대출 권수)를 출력하는 메소드.
      *
      */
     public void display()
     {
-        System.out.println("이용자 정보 [학번 : " + userID + ", 이름 : " + name + "]");
+        System.out.println("이용자 정보 [학번 : " + userID + ", 이름 : " + name + ", 대출 중인 권수 : " + loanData.size() + "권]");
     }
 
     /**
-     * 해당 이용자가 대출중인지 검사하는 메소드.
+     * 추가로 대출이 가능한지 검사하는 메소드.
      *
-     * @param  userID  검사할 이용자의 학번
-     * @return 대출이 불가능하면 true
+     * @return 대출중인 책이 3권 미만이면 true
      */
-    public boolean checkDuplicate(String userID)
+    public boolean canBorrow()
     {
-        return this.userID.equals(userID);
+        return loanData.size() < 3;
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 대출 정보(loan)를 이 이용자에게 연결하는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @param  loan 연결할 대출 정보
      */
-    public void unlinkLoan(Loan loan)
+    public void linkLoan(Loan loan)
     {
-        
+        loanData.add(loan);
     }
-
 }

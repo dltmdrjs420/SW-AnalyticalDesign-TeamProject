@@ -3,22 +3,38 @@
  * Book : 도서관이 소장한 책의 정보를 나타내는 클래스
  *
  * @author (2022320001 이승건)
- * @version (2026.11.02.)
+ * @version (2026.11.23.)
  */
-public class Book
+public class Book implements Comparable<Book>
 {
     private String title;
     private String author;
     private String bookID;
+    private Loan loanData;
 
     /**
      * Book 클래스의 객체 생성자
+     * 
+     * @param  bookID  책의 등록번호
+     * @param  title  책의 제목
+     * @param  author  책의 저자
      */
     public Book(String bookID, String title, String author)
     {
         this.bookID = bookID;
         this.title = title;
         this.author = author;
+        this.loanData = null;
+    }
+
+    /**
+     * 해당 책이 대출중인지 검사하는 메소드.
+     *
+     * @return 대출 불가능하면 true, 대출이 가능하면 false
+     */
+    public boolean isOnLoan()
+    {
+        return this.loanData != null;
     }
 
     /**
@@ -31,24 +47,24 @@ public class Book
     }
 
     /**
-     * 해당 책이 대출중인지 검사하는 메소드.
+     * 대출 정보(loan)를 이 책에게 연결하는 메소드.
      *
-     * @param  bookID  확인할 책의 등록번호
-     * @return 대출 불가능하면 true
+     * @param  loan 연결할 대출 정보
      */
-    public boolean checkDuplicate(String userID)
+    public void linkLoan(Loan loan)
     {
-        return this.bookID.equals(userID);
+        this.loanData = loan;
     }
-    
+
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 책의 등록번호를 기준으로 다른 책과의 순서를 비교하는 메소드.
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @param  other  비교할 책
+     * @return  이 책이 앞이면 -1, 같으면 0, 뒤면 1
      */
-    public void unlinkLoan(Loan loan)
+    public int compareTo(Book other)
     {
-        
+        return this.bookID.compareTo(other.bookID);
     }
+
 }
