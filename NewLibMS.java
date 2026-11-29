@@ -67,7 +67,7 @@ public class NewLibMS
     }
 
     /**
-     * 신규 User를 등록하는 메소드
+     * 신규 User를 등록하는 메소드.
      *
      * @param   userID  등록할 이용자의 ID(학번)
      * @return  name  등록할 이용자의 이름
@@ -95,14 +95,34 @@ public class NewLibMS
     }
     
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 신규 Book을 등록하는 메소드.
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @param bookID 등록할 책의 등록번호 (숫자 형태의 문자열)
+     * @param title  책 제목
+     * @param author 저자
      */
     public void regiserNewBook(String bookID, String title, String author)
     {
-
+        if (bookID == null) {
+            System.out.println("책ID가 입력되지 않았습니다.");
+            exitSystem();
+        } else if (title == null) {
+            System.out.println("제목이 입력되지 않았습니다.");
+            exitSystem();
+        } else if (author == null) {
+            System.out.println("저자가 입력되지 않았습니다.");
+            exitSystem();
+        } else {
+            boolean result = bookDB.containsBook(bookID);
+            if (result) {
+                System.out.println("이미 등록된 책입니다.");
+                exitSystem();
+            } else {
+                Book book = new Book(bookID, title, author);
+                bookDB.save(book);
+                book.display();
+            }
+        }
     }
 
     /**
@@ -113,7 +133,7 @@ public class NewLibMS
      */
     public void returnBook(String bookID)
     {
-
+        
     }
 
     /**

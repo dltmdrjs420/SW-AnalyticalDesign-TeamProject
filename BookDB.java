@@ -37,24 +37,23 @@ public class BookDB
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 동일한 bookID의 Book객체가 있는지 검사하는 메소드.
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @param  bookID  검사할 책의 등록번호
+     * @return 등록되어 있다면 true
      */
-    //public boolean containsBook(String bookID)
-    //{
-
-    //}
+    public boolean containsBook(String bookID)
+    {
+        return search(bookID) != null;
+    }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * BookDB에 Book객체를 저장하는 메소드. (bookID 순으로 자동 정렬됨.)
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @param  book  저장할 Book객체
      */
     public void save(Book book)
     {
-
+        this.book.add(book);
     }
 }
