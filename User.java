@@ -53,4 +53,14 @@ public class User
     {
         loanData.add(loan);
     }
+
+    /**
+     * 반납 시 Loan객체와 연결된 링크를 해제하는 메소드.
+     *
+     * @param loan 해제할 Loan 객체
+     */
+    public void unlinkLoan(Loan loan)
+    {
+        loanData.remove(loan);
+    }
 }

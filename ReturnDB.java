@@ -1,20 +1,30 @@
+import java.util.*;
 
 /**
- * ReturnDB 클래스의 설명을 작성하세요.
+ * ReturnDB : 반납 기록 (ReturnInfo)를 저장하는 DB
  *
- * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @author (2022320001 이승건)
+ * @version (2026.11.29.)
  */
 public class ReturnDB
 {
+    private ArrayList<ReturnInfo> returnDB;
+
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * ReturnDB 클래스의 객체 생성자
+     */
+    public ReturnDB()
+    {
+        this.returnDB = new ArrayList<>();
+    }
+
+    /**
+     * 반납기록을 저장하는 메소드.
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @param info 저장할 ReturnInfo 객체
      */
     public void save(ReturnInfo info)
     {
-        
+        returnDB.add(info);
     }
 }

@@ -1,35 +1,24 @@
 import java.util.*;
 
 /**
- * ReturnInfo 클래스의 설명을 작성하세요.
+ * ReturnInfo : 한 이용자가 한 권의 책을 반납한 기록을 나타내는 클래스
  *
- * @author (작성자 이름)
- * @version (버전 번호 또는 작성한 날짜)
+ * @author (2022320001 이승건)
+ * @version (2026.11.29.)
  */
 public class ReturnInfo
 {
     private Date returnDate;
+    private Loan loan;
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * ReturnInfo클래스의 객체 생성자
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @param loan 반납되는 Loan 객체
      */
-    public ReturnInfo(Loan loan, Date returnDate)
+    public ReturnInfo(Loan loan)
     {
-
+        this.loan = loan;
+        this.returnDate = new Date();
     }
-
-    /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
-     */
-    public void display()
-    {
-        
-    }
-
 }

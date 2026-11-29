@@ -10,6 +10,7 @@ public class NewLibMS
     private UserDB userDB;
     private LoanDB loanDB;
     private BookDB bookDB;
+    private ReturnDB returnDB;
 
     /**
      * NewLibMS클래스의 객체 생성자
@@ -20,6 +21,7 @@ public class NewLibMS
         this.userDB = new UserDB();
         this.loanDB = new LoanDB();
         this.bookDB = new BookDB();
+        this.returnDB = new ReturnDB();
     }
 
     /**
@@ -126,14 +128,36 @@ public class NewLibMS
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 대출한 책을 1권 반납하고, 반납데이터를 저장하는 메소드.
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @param  bookID  반납할 책의 ID
      */
     public void returnBook(String bookID)
     {
+        Book book = bookDB.search(bookID);
         
+        if (book == null) {
+            System.out.println("책 정보를 찾을 수 없습니다.");
+            exitSystem();
+        }else {
+            book.display();
+
+            Loan loan = book.getLoanData();
+
+            if (loan == null) {
+                System.out.println("현재 대출 중인 책이 아닙니다.");
+                exitSystem();
+            }else {
+                loan.display();
+
+                ReturnInfo info = new ReturnInfo(loan);
+                loan.unlink();
+                returnDB.save(info);
+                loanDB.removeLoan(bookID);
+                
+                System.out.println("반납이 완료되었습니다.");
+            }
+        }
     }
 
     /**

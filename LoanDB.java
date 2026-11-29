@@ -31,25 +31,13 @@ public class LoanDB
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 반납이 완료된 Loan객체를 제거하는 메소드.
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @param bookID 반납된 책 ID
      */
-    //public Loan searchActiveLoan(String bookID)
-    //{
-
-    //}
-
-    /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
-     *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
-     */
-    public void updateLoan(String bookID)
+    public void removeLoan(String bookID)
     {
-
+        loan.remove(bookID);
     }
 
 }
