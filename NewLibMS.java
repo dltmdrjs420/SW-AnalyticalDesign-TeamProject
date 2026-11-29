@@ -33,37 +33,37 @@ public class NewLibMS
         Book book = bookDB.search(bookID);
         User user = userDB.search(userID);
         
-        if((book == null) && (user != null)){
+        if (book != null && user != null) {
+            book.display();
+            user.display();
+        } else if (book == null && user != null) {
             System.out.println("책 정보를 찾을 수 없습니다.");
             exitSystem();
-        }
-        else if((book != null) && (user == null)){
+        } else if (book != null && user == null) {
             System.out.println("이용자 정보를 찾을 수 없습니다.");
             exitSystem();
-        }
-        else if((book == null) && (user == null)){
+        } else {
             System.out.println("이용자 및 책 정보를 찾을 수 없습니다.");
             exitSystem();
         }
-        else{
-            book.display();
-            user.display();
-        }
         
-        if (book.isOnLoan()){
-            System.out.println("오류 : 이미 대출 중인 책입니다.");
-            return;
+        boolean resultBook = book.isOnLoan();
+        boolean resultUser = user.canBorrow();
+
+        if (resultBook == false && resultUser == false) {
+            System.out.println("해당 책은 현재 대출 중이며, 이용자의 최대 대출 가능 권수를 초과하여 대출이 불가능합니다.");
+            exitSystem();
+        } else if (resultBook == true && resultUser == false) {
+            System.out.println("이용자의 최대 대출 가능 권수를 초과하여 추가 대출이 불가능합니다.");
+            exitSystem();
+        } else if (resultBook == false && resultUser == true) {
+            System.out.println("해당 책은 현재 대출 중이므로 대출할 수 없습니다.");
+            exitSystem();
+        } else {
+            Loan loan = new Loan(user, book);
+            loan.display();
+            loanDB.save(bookID, loan);
         }
-        
-        if (user.canBorrow()){
-            System.out.println("오류 : 3권이상 대출할 수 없습니다.");
-        }
-        System.out.println("대출 가능합니다.");
-        
-        Loan loan = new Loan(user, book);
-        loan.display();
-        loanDB.save(bookID, loan);
-        System.out.print("대출이 완료되었습니다.");
     }
 
     /**

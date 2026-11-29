@@ -27,9 +27,9 @@ public class BookDB
      */
     public Book search(String bookID)
     {
-        Book found = new Book(bookID, "", "");
+        Book key = new Book(bookID, null, null);
         for (Book b : book){
-            if (b.compareTo(found) == 0){
+            if(b.equals(key)){
                 return b;
             }
         }

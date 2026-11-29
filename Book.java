@@ -30,11 +30,11 @@ public class Book implements Comparable<Book>
     /**
      * 해당 책이 대출중인지 검사하는 메소드.
      *
-     * @return 대출 불가능하면 true, 대출이 가능하면 false
+     * @return 대출 불가능하면 false, 대출이 가능하면 true
      */
     public boolean isOnLoan()
     {
-        return this.loanData != null;
+        return this.loanData == null;
     }
 
     /**
@@ -62,9 +62,29 @@ public class Book implements Comparable<Book>
      * @param  other  비교할 책
      * @return  이 책이 앞이면 -1, 같으면 0, 뒤면 1
      */
-    public int compareTo(Book other)
-    {
-        return this.bookID.compareTo(other.bookID);
+    public int compareTo(Book other) {
+        if (this.bookID.equals(other.bookID)) {
+            return 0;
+        }else if (Integer.parseInt(this.bookID) < Integer.parseInt(other.bookID)){
+            return -1;
+        }else {
+            return 1;
+        }
     }
 
+    /**
+     * 책객체의 등록번호가 같은지 비료하는 메소드.
+     *
+     * @param  obj  비교할 책객체
+     * @return 같다면 true, 다르면 false
+     */
+    public boolean equals(Object obj) {
+        Book other = (Book) obj;
+
+        if (this.bookID.equals(other.bookID)) {
+            return true;
+        }else {
+            return false;
+        }
+    }
 }
