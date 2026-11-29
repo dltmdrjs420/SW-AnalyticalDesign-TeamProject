@@ -31,25 +31,25 @@ public class UserDB
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 동일한 userID의 User가 이미 있는지 검사하는 메소드.
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @param  userID  검사할 이용자의 ID
+     * @return 등록되어 있다면 true
      */
-    //public boolean containsUser(String userID)
-    //{
-
-    //}
+    public boolean containsUser(String userID)
+    {
+        return user.containsKey(userID);
+    }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * UserDB에 User객체 저장하는 메소드.
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @param  userID 저장할 key (이용자의 ID)
+     * @param  user 저장할 User 객체
      */
-    public void save(User user)
+    public void save(String userID, User user)
     {
-
+        this.user.put(userID, user);
     }
 
 }

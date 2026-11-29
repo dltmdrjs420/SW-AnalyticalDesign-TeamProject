@@ -67,16 +67,33 @@ public class NewLibMS
     }
 
     /**
-     * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
+     * 신규 User를 등록하는 메소드
      *
-     * @param  y  메소드의 샘플 파라미터
-     * @return    x 와 y의 합
+     * @param   userID  등록할 이용자의 ID(학번)
+     * @return  name  등록할 이용자의 이름
      */
     public void regiserNewBorrower(String userID, String name)
     {
-
+        if (userID == null) {
+            System.out.println("이용자ID가 입력되지 않았습니다.");
+            exitSystem();
+        }else if (name == null) {
+            System.out.println("이름이 입력되지 않았습니다.");
+            exitSystem();
+        }else {
+            boolean result = userDB.containsUser(userID);
+            if (result == true) {
+                System.out.println("이미 등록된 이용자입니다.");
+                exitSystem();
+            }
+            else {
+                User user = new User(userID, name);
+                userDB.save(userID, user);
+                user.display();
+            }
+        }
     }
-
+    
     /**
      * 메소드 예제 - 사용자에 맞게 주석을 바꾸십시오.
      *
