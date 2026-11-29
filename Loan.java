@@ -1,5 +1,5 @@
 import java.util.*;
-
+import java.time.*;
 /**
  * Loan : 한 이용자가 한 권의 책을 빌린 대출 기록을 나타내는 클래스
  *
@@ -8,8 +8,8 @@ import java.util.*;
  */
 public class Loan
 {
-    private Date loanDate;
-    private Date dueDate;
+    private LocalDate loanDate;
+    private LocalDate dueDate;
     private User borrower;
     private Book borrowedBook;
 
@@ -23,8 +23,8 @@ public class Loan
     {
         this.borrower = user;
         this.borrowedBook = book;
-        this.loanDate = new Date();
-        this.dueDate = new Date(loanDate.getTime() + 14);
+        this.loanDate = LocalDate.now();
+        this.dueDate = loanDate.plusDays(14);
         
         user.linkLoan(this);
         book.linkLoan(this);
