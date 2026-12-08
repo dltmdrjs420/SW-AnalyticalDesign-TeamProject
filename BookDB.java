@@ -56,4 +56,25 @@ public class BookDB
     {
         this.book.add(book);
     }
+
+    /**
+     * 대출 가능한 Book객체의 목록을 bookID 순으로 화면에 출력하는 메소드.
+     *
+     * @return   출력한 Book객체의 수
+     */
+    public int displayAvailable()
+    {
+        int count = 0;
+        Iterator<Book> it = book.iterator();
+        while(it.hasNext()){
+            Book book = it.next();
+            boolean result = book.isOnLoan();
+            if (result == false){
+                book.display();
+                count++;
+            }
+        }
+        return count;
+    }
+
 }

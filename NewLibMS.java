@@ -3,7 +3,7 @@
  * NewLibMS : 도서관 대출 시스템을 제어하는 클래스
  *
  * @author (2022320001 이승건)
- * @version (2026.11.23.)
+ * @version (2026.12.08.)
  */
 public class NewLibMS
 {
@@ -34,7 +34,7 @@ public class NewLibMS
     {
         Book book = bookDB.search(bookID);
         User user = userDB.search(userID);
-        
+
         if (book != null && user != null) {
             book.display();
             user.display();
@@ -48,7 +48,7 @@ public class NewLibMS
             System.out.println("이용자 및 책 정보를 찾을 수 없습니다.");
             exitSystem();
         }
-        
+
         boolean resultBook = book.isOnLoan();
         boolean resultUser = user.canBorrow();
 
@@ -95,7 +95,7 @@ public class NewLibMS
             }
         }
     }
-    
+
     /**
      * 신규 Book을 등록하는 메소드.
      *
@@ -135,7 +135,7 @@ public class NewLibMS
     public void returnBook(String bookID)
     {
         Book book = bookDB.search(bookID);
-        
+
         if (book == null) {
             System.out.println("책 정보를 찾을 수 없습니다.");
             exitSystem();
@@ -154,9 +154,24 @@ public class NewLibMS
                 loan.unlink();
                 returnDB.save(info);
                 loanDB.removeLoan(bookID);
-                
+
                 System.out.println("반납이 완료되었습니다.");
             }
+        }
+    }
+
+    /**
+     * 대출 가능한 도서 목록을 bookID순으로 화면에 출력하는 메소드.
+     *
+     */
+    public void displayBooksForLoan()
+    {
+        int count = bookDB.displayAvailable();
+
+        if (count == 0) {
+            System.out.println("현재 대출 가능한 도서가 없습니다.");
+        } else {
+            System.out.println("대출 가능 도서 : " + count + "권");
         }
     }
 
