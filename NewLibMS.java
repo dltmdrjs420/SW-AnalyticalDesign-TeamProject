@@ -40,13 +40,13 @@ public class NewLibMS
             user.display();
         } else if (book == null && user != null) {
             System.out.println("책 정보를 찾을 수 없습니다.");
-            exitSystem();
+            return;
         } else if (book != null && user == null) {
             System.out.println("이용자 정보를 찾을 수 없습니다.");
-            exitSystem();
+            return;
         } else {
             System.out.println("이용자 및 책 정보를 찾을 수 없습니다.");
-            exitSystem();
+            return;
         }
 
         boolean resultBook = book.isOnLoan();
@@ -54,13 +54,13 @@ public class NewLibMS
 
         if (resultBook == false && resultUser == false) {
             System.out.println("해당 책은 현재 대출 중이며, 이용자의 최대 대출 가능 권수를 초과하여 대출이 불가능합니다.");
-            exitSystem();
+            return;
         } else if (resultBook == true && resultUser == false) {
             System.out.println("이용자의 최대 대출 가능 권수를 초과하여 추가 대출이 불가능합니다.");
-            exitSystem();
+            return;
         } else if (resultBook == false && resultUser == true) {
             System.out.println("해당 책은 현재 대출 중이므로 대출할 수 없습니다.");
-            exitSystem();
+            return;
         } else {
             Loan loan = new Loan(user, book);
             loan.display();
@@ -78,15 +78,15 @@ public class NewLibMS
     {
         if (userID == null) {
             System.out.println("이용자ID가 입력되지 않았습니다.");
-            exitSystem();
+            return;
         }else if (name == null) {
             System.out.println("이름이 입력되지 않았습니다.");
-            exitSystem();
+            return;
         }else {
             boolean result = userDB.containsUser(userID);
             if (result == true) {
                 System.out.println("이미 등록된 이용자입니다.");
-                exitSystem();
+                return;
             }
             else {
                 User user = new User(userID, name);
@@ -107,18 +107,18 @@ public class NewLibMS
     {
         if (bookID == null) {
             System.out.println("책ID가 입력되지 않았습니다.");
-            exitSystem();
+            return;
         } else if (title == null) {
             System.out.println("제목이 입력되지 않았습니다.");
-            exitSystem();
+            return;
         } else if (author == null) {
             System.out.println("저자가 입력되지 않았습니다.");
-            exitSystem();
+            return;
         } else {
             boolean result = bookDB.containsBook(bookID);
             if (result) {
                 System.out.println("이미 등록된 책입니다.");
-                exitSystem();
+                return;
             } else {
                 Book book = new Book(bookID, title, author);
                 bookDB.save(book);
@@ -138,7 +138,7 @@ public class NewLibMS
 
         if (book == null) {
             System.out.println("책 정보를 찾을 수 없습니다.");
-            exitSystem();
+            return;
         }else {
             book.display();
 
@@ -146,7 +146,7 @@ public class NewLibMS
 
             if (loan == null) {
                 System.out.println("현재 대출 중인 책이 아닙니다.");
-                exitSystem();
+                return;
             }else {
                 loan.display();
 
@@ -176,11 +176,17 @@ public class NewLibMS
     }
 
     /**
-     * 오류가 발생할 시 시스템을 종료하는 메소드.
+     * 대출 중인 도서 목록을 bookID순으로 화면에 출력하는 메소드.
      *
      */
-    public void exitSystem()
+    public void displayBooksOnLoan()
     {
-        System.exit(0);
+        int count = bookDB.displayOnLoan();
+        
+        if (count == 0) {
+            System.out.println("현재 대출 중인 도서가 없습니다.");
+        } else {
+            System.out.println("대출중인 도서 : " + count + "권");
+        }
     }
 }
