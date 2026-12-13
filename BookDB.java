@@ -1,10 +1,11 @@
 import java.util.*;
+import java.time.*;
 
 /**
  * BookDB : 소장된 도서(Book)들을 저장하고 검색하는 DB 클래스
  *
  * @author (2022320001 이승건)
- * @version (2026.12.08.)
+ * @version (2026.12.13.)
  */
 public class BookDB
 {
@@ -95,5 +96,37 @@ public class BookDB
             }
         }   
         return count;
+    }
+    
+    /**
+     * 예약 보관 기한이 만료된 Reservation객체의 링크를 모두 해제하는 메소드.
+     *
+     * @param  today  오늘 날짜
+     */
+    public void removeExpired(LocalDate today)
+    {
+        Iterator<Book> it = book.iterator();
+        
+        while(it.hasNext()){
+            Book book = it.next();
+            Reservation reservation = book.getReservationData();
+            
+            if (reservation != null) {
+                boolean resultExpired = reservation.isExpired(today);
+                if (resultExpired == true) {
+                    reservation.unlink();
+                }
+            }
+        }
+    }
+
+    /**
+     * 시스템에 등록된 책이 있는지 검사하는 메소드.
+     *
+     * @return 등록된 책이 1권 이상이면 true
+     */
+    public boolean checkBooks()
+    {
+        return !book.isEmpty();
     }
 }
