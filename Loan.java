@@ -1,10 +1,11 @@
 import java.util.*;
 import java.time.*;
+
 /**
  * Loan : 한 이용자가 한 권의 책을 빌린 대출 기록을 나타내는 클래스
  *
  * @author (2022320001 이승건)
- * @version (2026.11.23.)
+ * @version (2026.12.13.)
  */
 public class Loan
 {
@@ -49,5 +50,16 @@ public class Loan
     {
         borrowedBook.unlinkLoan(this);
         borrower.unlinkLoan(this);
+    }
+    
+    /**
+     * 주어진 이용자가 이 대출의 대출자인지 검사하는 메소드.
+     *
+     * @param user 검사할 이용자
+     * @return 대출자 본인이면 true
+     */
+    public boolean isBorrower(User user)
+    {
+        return this.borrower == user;
     }
 }
