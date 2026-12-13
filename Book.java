@@ -3,7 +3,7 @@
  * Book : 도서관이 소장한 책의 정보를 나타내는 클래스
  *
  * @author (2022320001 이승건)
- * @version (2026.11.23.)
+ * @version (2026.12.13.)
  */
 public class Book implements Comparable<Book>
 {
@@ -11,7 +11,8 @@ public class Book implements Comparable<Book>
     private String author;
     private String bookID;
     private Loan loanData;
-
+    private Reservation reservation;
+    
     /**
      * Book 클래스의 객체 생성자
      * 
@@ -25,6 +26,7 @@ public class Book implements Comparable<Book>
         this.title = title;
         this.author = author;
         this.loanData = null;
+        this.reservation = null;
     }
 
     /**
@@ -110,4 +112,45 @@ public class Book implements Comparable<Book>
         return loanData;
     }
 
+    /**
+     * 해당 책이 예약되어 있는지 검사하는 메소드.
+     *
+     * @return 예약되어 있으면 true
+     */
+    public boolean isReserved()
+    {
+        return this.reservation != null;
+    }
+
+    /**
+     * 예약 정보(reservation)를 이 책에게 연결하는 메소드.
+     *
+     * @param  reservation 연결할 예약 정보
+     */
+    public void linkReservation(Reservation reservation)
+    {
+        this.reservation = reservation;
+    }
+
+    /**
+     * 현재 연결된 Reservation객체를 반환해주는 메소드.
+     *
+     * @return  예약되어 있으면 연결된 Reservation객체, 아니라면 null
+     */
+    public Reservation getReservationData()
+    {
+        return reservation;
+    }
+
+    /**
+     * Reservation객체와 연결된 링크를 해제하는 메소드.
+     *
+     * @param  reservation 해제할 Reservation 객체
+     */
+    public void unlinkReservation(Reservation reservation)
+    {
+        if (this.reservation == reservation) {
+            this.reservation = null;
+        }
+    }
 }
