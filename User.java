@@ -4,14 +4,15 @@ import java.util.*;
  * User : 도서관 이용자의 정보를 나타내는 클래스
  *
  * @author (2022320001 이승건)
- * @version (2026.11.23.)
+ * @version (2026.12.13.)
  */
 public class User
 {
     private String name;
     private String userID;
     private ArrayList<Loan> loanData;
-
+    private ArrayList<Reservation> reservationData;
+    
     /**
      * User 클래스의 객체 생성자
      * 
@@ -23,6 +24,7 @@ public class User
         this.userID = userID;
         this.name = name;
         this.loanData = new ArrayList<>();
+        this.reservationData = new ArrayList<>();
     }
 
     /**
@@ -62,5 +64,35 @@ public class User
     public void unlinkLoan(Loan loan)
     {
         loanData.remove(loan);
+    }
+    
+    /**
+     * 예약 정보(reservation)를 이 이용자에게 연결하는 메소드.
+     *
+     * @param  reservation  연결할 예약 정보
+     */
+    public void linkReservation(Reservation reservation)
+    {
+        reservationData.add(reservation);
+    }
+    
+    /**
+     * 추가로 예약이 가능한지 검사하는 메소드.
+     *
+     * @return 예약 중인 책이 3권 미만이면 true
+     */
+    public boolean canReserve()
+    {
+        return reservationData.size() < 3;
+    }
+    
+    /**
+     * Reservation객체와 연결된 링크를 해제하는 메소드.
+     *
+     * @param  reservation 해제할 Reservation 객체
+     */
+    public void unlinkReservation(Reservation reservation)
+    {
+        reservationData.remove(reservation);
     }
 }
