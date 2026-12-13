@@ -1,3 +1,4 @@
+import java.time.*;
 
 /**
  * NewLibMS : 도서관 대출 시스템을 제어하는 클래스
@@ -52,20 +53,36 @@ public class NewLibMS
         boolean resultBook = book.isOnLoan();
         boolean resultUser = user.canBorrow();
 
-        if (resultBook == false && resultUser == false) {
+        if (resultBook == true && resultUser == false) {
             System.out.println("해당 책은 현재 대출 중이며, 이용자의 최대 대출 가능 권수를 초과하여 대출이 불가능합니다.");
             return;
-        } else if (resultBook == true && resultUser == false) {
+        } else if (resultBook == false && resultUser == false) {
             System.out.println("이용자의 최대 대출 가능 권수를 초과하여 추가 대출이 불가능합니다.");
             return;
-        } else if (resultBook == false && resultUser == true) {
+        } else if (resultBook == true && resultUser == true) {
             System.out.println("해당 책은 현재 대출 중이므로 대출할 수 없습니다.");
             return;
-        } else {
-            Loan loan = new Loan(user, book);
-            loan.display();
-            loanDB.save(bookID, loan);
         }
+
+        Reservation reservation = book.getReservationData();
+        boolean resultReserver = false;
+        if (reservation != null) {
+            resultReserver = reservation.checkReserver(user);
+            reservation.display();
+        }
+
+        if (reservation != null && resultReserver == false) {
+            System.out.println("해당 책은 다른 이용자가 예약한 책이므로 대출할 수 없습니다.");
+            return;
+        }
+
+        if (reservation != null) {
+            reservation.unlink();
+        }
+
+        Loan loan = new Loan(user, book);
+        loan.display();
+        loanDB.save(bookID, loan);
     }
 
     /**
@@ -74,7 +91,7 @@ public class NewLibMS
      * @param   userID  등록할 이용자의 ID(학번)
      * @return  name  등록할 이용자의 이름
      */
-    public void regiserNewBorrower(String userID, String name)
+    public void registerNewBorrower(String userID, String name)
     {
         if (userID == null) {
             System.out.println("이용자ID가 입력되지 않았습니다.");
@@ -103,7 +120,7 @@ public class NewLibMS
      * @param title  책 제목
      * @param author 저자
      */
-    public void regiserNewBook(String bookID, String title, String author)
+    public void registerNewBook(String bookID, String title, String author)
     {
         if (bookID == null) {
             System.out.println("책ID가 입력되지 않았습니다.");
@@ -155,6 +172,14 @@ public class NewLibMS
                 returnDB.save(info);
                 loanDB.removeLoan(bookID);
 
+                Reservation reservation = book.getReservationData();
+                if (reservation != null) {
+                    LocalDate today = LocalDate.now();
+                    reservation.setHoldUntil(today.plusDays(3));
+                    System.out.println("해당 책은 예약된 책입니다.");
+                    reservation.display();
+                }
+
                 System.out.println("반납이 완료되었습니다.");
             }
         }
@@ -166,6 +191,13 @@ public class NewLibMS
      */
     public void displayBooksForLoan()
     {
+        boolean resultBooks = bookDB.checkBooks();
+        if (resultBooks == false) {
+            System.out.println("시스템에 등록된 책이 없습니다.");
+            return;
+        }
+
+        bookDB.removeExpired(LocalDate.now());
         int count = bookDB.displayAvailable();
 
         if (count == 0) {
@@ -181,12 +213,73 @@ public class NewLibMS
      */
     public void displayBooksOnLoan()
     {
+        boolean resultBooks = bookDB.checkBooks();
+        if (resultBooks == false) {
+            System.out.println("시스템에 등록된 책이 없습니다.");
+            return;
+        }
+
         int count = bookDB.displayOnLoan();
         
         if (count == 0) {
             System.out.println("현재 대출 중인 도서가 없습니다.");
         } else {
             System.out.println("대출중인 도서 : " + count + "권");
+        }
+    }
+    
+    /**
+     * 대출 중인 책을 예약하는 메소드.
+     *
+     * @param  userID  예약하는 이용자의 학번
+     * @param  bookID  예약할 책의 등록번호
+     */
+    public void reserveBook(String userID, String bookID)
+    {
+        bookDB.removeExpired(LocalDate.now());
+
+        Book book = bookDB.search(bookID);
+        User user = userDB.search(userID);
+
+        if (book != null && user != null) {
+            book.display();
+            user.display();
+        } else if (book == null && user != null) {
+            System.out.println("책 정보를 찾을 수 없습니다.");
+            return;
+        } else if (book != null && user == null) {
+            System.out.println("이용자 정보를 찾을 수 없습니다.");
+            return;
+        } else {
+            System.out.println("이용자 및 책 정보를 찾을 수 없습니다.");
+            return;
+        }
+
+        boolean resultBook = book.isOnLoan();
+        if (resultBook == false) {
+            System.out.println("현재 대출 가능한 도서이므로 예약이 불가능합니다.");
+            return;
+        }
+
+        Loan loan = book.getLoanData();
+        boolean resultBorrower = loan.isBorrower(user);
+        if (resultBorrower == true) {
+            System.out.println("이용자 본인이 대출 중인 도서는 예약할 수 없습니다.");
+            return;
+        }
+
+        boolean resultReserved = book.isReserved();
+        boolean resultUser = user.canReserve();
+
+        if (resultReserved == false && resultUser == false) {
+            System.out.println("최대 예약 가능 권수를 초과하여 추가 예약이 불가능합니다.");
+        } else if (resultReserved == true && resultUser == true) {
+            System.out.println("이미 예약된 도서이므로 예약이 불가능합니다.");
+        } else if (resultReserved == true && resultUser == false) {
+            System.out.println("이미 예약된 도서이며, 최대 예약 가능 권수도 초과하여 예약이 불가능합니다.");
+        } else {
+            Reservation newReservation = new Reservation(user, book, LocalDate.now());
+            newReservation.display();
         }
     }
 }
