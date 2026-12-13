@@ -36,7 +36,7 @@ public class Book implements Comparable<Book>
      */
     public boolean isOnLoan()
     {
-        return this.loanData == null;
+        return this.loanData != null;
     }
 
     /**
